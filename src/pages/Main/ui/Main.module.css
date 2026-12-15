@@ -1,0 +1,59 @@
+.page {
+  display: grid;
+  min-block-size: 100dvh;
+  box-sizing: border-box;
+  padding: clamp(24px, 5vh, 48px) 16px;
+  place-items: center;
+}
+
+.content {
+  display: grid;
+  inline-size: min(100%, 28rem);
+  min-inline-size: 0;
+  gap: 24px;
+}
+
+.welcome {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.875rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.description {
+  max-inline-size: 38ch;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.formTitle {
+  margin: 0;
+  font-size: inherit;
+}
+
+.notice {
+  margin-block-start: 16px;
+}
+
+.registerLink {
+  justify-self: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.registerLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
