@@ -6,7 +6,7 @@
 
 React App экспортируется по умолчанию через `src/exposes/<Domain>App.ts`. `exposes` — тонкая техническая граница, не место для бизнес-логики. Каждый remote имеет уникальный scope (`name` и `library.name` согласованы), `library.type: 'var'`, файл `remoteEntry.js`, явно названный ключ `./<Domain>App`. Встроенное приложение рендерится в существующем React tree, без второго createRoot. Standalone bootstrap — единственная точка создания root при отдельном запуске. Не заменять механизм на iframe, mount/unmount API или экспорт RouteObject без утверждённой миграции.
 
-| Repo | Scope | Export сейчас | Цель |
+| Repo | Scope | Export на исходном снимке | Утверждённый ключ |
 |---|---|---|---|
 | frontend (Host) | host | ./FrontendApp | без изменения |
 | frontend-auth | auth | ./AuthApp | без изменения |
@@ -22,7 +22,7 @@ React App экспортируется по умолчанию через `src/e
 
 Родитель матчит `auth/*` (пример), передаёт `baseURL='/auth'` и history; child `CustomRouter` использует basename и текущие location/action, подписку на переданный history с cleanup. Child routes относительны basename. Для вложенных remotes полный путь вычисляется из родительского baseURL и сегмента, а не из глобального `/`. Back/Forward, прямой URL, refresh и смена location должны сохранять согласованность. В standalone используется собственный history; в embedded не создавать и не синхронизировать второй браузерный history. Не заменять локальные Router на общий без изменения контракта.
 
-Исходное отклонение: `src/shared/lib/services/appHistory.ts` создаёт history при загрузке модуля; `historyPush` опирается на статический `/`. План 001 должен проверить места использования, ленивое создание standalone history и построение вложенного basename; сохранить API либо согласовать изменение. Host и Auth сейчас не менять. `CustomRouter` Minimal подписывается через useLayoutEffect, актуализирует состояние после подписки и отписывается при cleanup — сохранить эти свойства.
+На исходном снимке `src/shared/lib/services/appHistory.ts` создавал history при загрузке модуля, а `historyPush` опирался на статический `/`. В плане 001 standalone history создаётся лениво, а вложенный basename передаётся существующему `CustomRouter`. `CustomRouter` подписывается через `useLayoutEffect`, актуализирует состояние после подписки и отписывается при cleanup. Host и Auth находятся вне этого изменения.
 
 ## Loader
 

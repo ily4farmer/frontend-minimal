@@ -4,6 +4,7 @@
     "jsx": "react-jsx",
     "target": "ES2020",
     "noEmit": true,
+    "strict": true,
     "skipLibCheck": true,
     "types": ["@rsbuild/core/types", "node"],
     "useDefineForClassFields": true,
@@ -19,5 +20,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src", "config", "tests"]
+  "include": ["src", "config", "tests", "steiger.config.ts", "vitest.config.ts"]
 }

@@ -2,11 +2,11 @@ import type { BrowserHistory } from 'history';
 import { type ReactNode, useLayoutEffect, useState } from 'react';
 import { Router } from 'react-router';
 
-type CustomRouterProps = {
+interface CustomRouterProps {
   basename: string;
   children: ReactNode;
   history: BrowserHistory;
-};
+}
 
 export const CustomRouter = ({ basename, children, history }: CustomRouterProps) => {
   const [state, setState] = useState(() => ({

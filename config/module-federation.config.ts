@@ -14,7 +14,7 @@ export const moduleFederation = {
     filename: 'remoteEntry.js',
     library: { type: 'var', name: 'minimal' },
     exposes: {
-      './MinimalUp': './src/exposes/MinimalUp.ts',
+      './MinimalApp': './src/exposes/MinimalApp.ts',
     },
     shared: {
       react: singleton(react),

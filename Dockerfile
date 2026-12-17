@@ -11,8 +11,6 @@ RUN pnpm install --frozen-lockfile
 
 COPY . .
 
-ARG PUBLIC_AUTH_REMOTE_URL
-
 RUN pnpm build
 
 

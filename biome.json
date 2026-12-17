@@ -10,6 +10,7 @@
   },
   "formatter": {
     "enabled": true,
+    "includes": ["**", "!.agents/skills/feature-sliced-design/evals/evals.json"],
     "lineWidth": 100,
     "indentStyle": "space",
     "indentWidth": 2,
@@ -19,9 +20,8 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
-      "a11y": "off",
       "correctness": {
-        "useExhaustiveDependencies": "off"
+        "useExhaustiveDependencies": "error"
       },
       "style": {
         "noDescendingSpecificity": "off"
@@ -32,9 +32,9 @@
         "noStaticOnlyClass": "off"
       },
       "suspicious": {
-        "noArrayIndexKey": "off",
-        "noExplicitAny": "off",
-        "noImplicitAnyLet": "off"
+        "noArrayIndexKey": "warn",
+        "noExplicitAny": "error",
+        "noImplicitAnyLet": "error"
       },
       "performance": {
         "noImgElement": "off"

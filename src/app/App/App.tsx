@@ -2,19 +2,17 @@ import '@fontsource-variable/inter/wght.css';
 import type { BrowserHistory } from 'history';
 import { Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
-import { AppHistoryService } from '@/shared/lib/services/appHistory';
 import { ErrorFallback } from '@/shared/ui';
-import { AppProviders } from '../providers/providers';
 import { AppRoutes } from '../routes/AppRoutes';
+import { getStandaloneHistory } from '../routes/standalone-history';
+import { AppProviders } from '../setup/AppProviders';
 
-type AppProps = {
+interface AppProps {
   baseURL?: string;
   history?: BrowserHistory;
-  onSuccess?: () => void;
-};
+}
 
-export const App = ({ baseURL = '/', history = AppHistoryService.getHistory() }: AppProps) => (
-  // <div>
+export const App = ({ baseURL = '/', history = getStandaloneHistory() }: AppProps) => (
   <ErrorBoundary FallbackComponent={ErrorFallback}>
     <AppProviders>
       <Suspense fallback={<p role="status">Загрузка страницы…</p>}>
@@ -22,5 +20,4 @@ export const App = ({ baseURL = '/', history = AppHistoryService.getHistory() }:
       </Suspense>
     </AppProviders>
   </ErrorBoundary>
-  // </div>
 );
