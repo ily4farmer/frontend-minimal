@@ -6,7 +6,7 @@
 
 ## Контекст по задаче
 
-- Для реализации и ревью читай [CODE_QUALITY.md](docs/standards/CODE_QUALITY.md), только применимые разделы.
+- Перед проектированием, реализацией и ревью кода обязательно читай применимые разделы [CODE_QUALITY.md](docs/standards/CODE_QUALITY.md). Для значимых задач сверяй с ним планируемую структуру компонентов и файлов до утверждения плана.
 - Для архитектуры читай [ARCHITECTURE.md](docs/ARCHITECTURE.md); применяй `feature-sliced-design` при выборе структуры, миграции и архитектурном ревью. FSD v2.1, Pages First; MVVM только для сложной логики. Если skill ещё не установлен, следуй плану внедрения и официальным источникам FSD.
 - Для сборки применяй `rsbuild-best-practices`; при рефакторинге — `refactoring`. Для изменений Federation, routing, providers, exposes, bootstrap, публикации статики обязательно читай [MODULE_FEDERATION.md](docs/contracts/MODULE_FEDERATION.md).
 - Для тестирования — [TESTING.md](docs/standards/TESTING.md), для Git/CI — [GIT_WORKFLOW.md](docs/standards/GIT_WORKFLOW.md). Навигация и правила обновления — [docs/README.md](docs/README.md).
