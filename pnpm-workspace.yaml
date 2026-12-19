@@ -1,0 +1,12 @@
+allowBuilds:
+  esbuild@0.28.2: true
+
+overrides:
+  # Steiger uses Immer for linting. The application does not use Zustand's Immer middleware.
+  'zustand@5.1.0>immer': '-'
+
+packageExtensions:
+  # tsconfck expects the TypeScript 5 Compiler API, rather than the app's TypeScript 7 CLI.
+  '@feature-sliced/steiger-plugin@0.8.2':
+    dependencies:
+      typescript: '5.9.3'

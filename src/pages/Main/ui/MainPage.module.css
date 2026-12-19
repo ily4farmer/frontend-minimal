@@ -1,0 +1,3 @@
+.page {
+  padding: clamp(1rem, 5vw, 3rem);
+}

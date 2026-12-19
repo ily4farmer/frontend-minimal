@@ -3,14 +3,14 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { useFederatedComponent } from './FederatedComponent.hooks';
 import { getErrorMessage } from './FederatedComponent.utils';
 
-export type FederatedComponentProps = {
+export interface FederatedComponentProps {
   remoteUrl: string;
   scope: string;
   module: string;
   props?: Record<string, unknown>;
   loadingComponent?: ReactNode;
   errorComponent?: (message: string) => ReactNode;
-};
+}
 
 export const FederatedComponent = ({
   remoteUrl,

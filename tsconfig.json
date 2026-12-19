@@ -17,7 +17,12 @@
       "@/*": ["./src/*"]
     },
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "config", "tests"]
+  "include": ["src", "config", "tests", "vitest.config.ts", "steiger.config.ts"]
 }

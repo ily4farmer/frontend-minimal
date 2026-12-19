@@ -5,7 +5,10 @@ import { NotFoundPage } from '@/pages/NotFound';
 import { RouteUrl } from '@/shared/routes';
 import { CustomRouter } from './CustomRouter';
 
-type AppRoutesProps = { baseURL: string; history: BrowserHistory };
+interface AppRoutesProps {
+  baseURL: string;
+  history: BrowserHistory;
+}
 
 export const AppRoutes = ({ baseURL, history }: AppRoutesProps) => (
   <CustomRouter basename={baseURL} history={history}>

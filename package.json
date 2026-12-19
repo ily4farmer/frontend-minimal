@@ -11,7 +11,14 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "typecheck": "tsc --noEmit",
+    "lint:architecture": "steiger src",
+    "lint:conventions": "node scripts/check-conventions.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest --watch",
+    "doctor": "react-doctor . --no-telemetry --no-supply-chain --blocking none --yes",
+    "verify": "pnpm lint && pnpm typecheck && pnpm lint:architecture && pnpm lint:conventions && pnpm test && pnpm build"
   },
   "dependencies": {
     "@ant-design/icons": "^6.3.4",
@@ -28,21 +35,33 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@babel/parser": "7.29.14",
     "@biomejs/biome": "2.5.15",
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
+    "@feature-sliced/steiger-plugin": "0.8.2",
     "@module-federation/runtime-tools": "2.9.7",
     "@react-router/dev": "8.5.1",
     "@rsbuild/core": "^2.3.2",
     "@rsbuild/plugin-react": "^2.1.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/react-router": "^5.1.20",
     "compression-webpack-plugin": "^12.0.0",
     "husky": "^9.1.7",
+    "jsdom": "31.3.0",
     "lint-staged": "^17.6.0",
+    "react-doctor": "0.9.23",
     "rsbuild-plugin-react-router": "0.8.2",
-    "typescript": "^7.0.2"
+    "steiger": "0.10.0",
+    "typescript": "^7.0.2",
+    "vitest": "^3.2.7"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
   }
 }

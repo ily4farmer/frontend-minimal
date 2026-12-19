@@ -6,7 +6,14 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!**/dist", "!!public/openapi.json"]
+    "includes": [
+      "**",
+      "!!**/dist",
+      "!!public/openapi.json",
+      "!!.agents/skills",
+      "!!**/coverage",
+      "!!pnpm-lock.yaml"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -19,12 +26,16 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
-      "a11y": "off",
       "correctness": {
-        "useExhaustiveDependencies": "off"
+        "useExhaustiveDependencies": "error",
+        "useHookAtTopLevel": "error",
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error"
       },
       "style": {
-        "noDescendingSpecificity": "off"
+        "noDescendingSpecificity": "off",
+        "useImportType": "error",
+        "noNonNullAssertion": "error"
       },
       "complexity": {
         "noImportantStyles": "off",
@@ -32,9 +43,9 @@
         "noStaticOnlyClass": "off"
       },
       "suspicious": {
-        "noArrayIndexKey": "off",
-        "noExplicitAny": "off",
-        "noImplicitAnyLet": "off"
+        "noArrayIndexKey": "error",
+        "noExplicitAny": "error",
+        "noImplicitAnyLet": "error"
       },
       "performance": {
         "noImgElement": "off"
@@ -63,5 +74,42 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/**/*-api.types.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useConsistentTypeDefinitions": {
+              "level": "error",
+              "options": {
+                "style": "type"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/**/*.tsx", "src/**/ui/**", "!**/*.test.tsx", "!**/*.spec.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["axios", "axios/**"],
+                    "message": "Use the slice API module and baseQuery for requests."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

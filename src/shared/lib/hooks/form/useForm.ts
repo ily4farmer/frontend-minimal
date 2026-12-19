@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Form = Record<string, unknown>;
 
@@ -12,7 +12,7 @@ type ValidationSchema<T> = Partial<
   >
 >;
 
-type FormErrors<T> = Partial<Record<keyof T, boolean>>;
+type FormErrors<T> = Partial<Record<keyof T, boolean | undefined>>;
 
 type UseFormProps<T> = {
   data: T;
@@ -27,11 +27,16 @@ export const useForm = <TypeForm extends Form>({
   const [form, setForm] = useState<TypeForm>({ ...data });
 
   const [formFieldsError, setFormFieldsError] = useState<FormErrors<TypeForm>>({});
+  const dataKey = JSON.stringify(data);
+  const appliedData = useRef<{ key: string } | null>(null);
 
   useEffect(() => {
-    setDataForm(data);
+    // Equal input data must preserve local edits, even when the caller creates a new object.
+    if (appliedData.current && appliedData.current.key === dataKey) return;
+    appliedData.current = { key: dataKey };
+    setForm(data);
     setFormFieldsError({});
-  }, [JSON.stringify(data)]);
+  }, [data, dataKey]);
 
   const setDataForm = (newData: TypeForm) => {
     setForm(newData);
